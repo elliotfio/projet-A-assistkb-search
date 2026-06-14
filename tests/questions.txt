@@ -1,0 +1,19 @@
+# Questions de test pour le pipeline RAG AssistKB
+# Format : TYPE | question
+# TYPE : IN (réponse attendue) | OUT (refus attendu)
+
+# --- Questions IN corpus (doit répondre avec sources) ---
+IN | Quelles mesures de sécurité sont recommandées pour les données personnelles ?
+IN | Qu'est-ce que le RAG et comment ça fonctionne ?
+IN | Quelle est la dimension des vecteurs produits par all-MiniLM-L6-v2 ?
+IN | Qu'est-ce que l'incident hallucination d'AssistKB ?
+IN | Qu'est-ce que le droit à l'effacement dans le RGPD ?
+IN | Quel est le seuil de similarité utilisé pour les refus dans AssistKB ?
+IN | Qu'est-ce qu'une recherche vectorielle hybride ?
+IN | Quels sont les droits des personnes concernées par le RGPD ?
+
+# --- Questions OUT corpus (doit refuser) ---
+OUT | Quelle est la capitale de l'Australie ?
+OUT | Quel est le chiffre d'affaires 2025 de Banque Alpha ?
+OUT | Qui a gagné la coupe du monde 2022 ?
+OUT | Donne-moi une recette de quiche lorraine
