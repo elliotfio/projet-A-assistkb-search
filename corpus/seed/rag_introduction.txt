@@ -1,0 +1,31 @@
+Retrieval-Augmented Generation (RAG) : introduction et principes
+
+Le RAG est une architecture qui combine la recherche d'information (retrieval) et la génération de texte par un modèle de langage (LLM). L'idée centrale est simple : plutôt que de demander au LLM de tout savoir par cœur, on lui fournit des passages pertinents extraits d'une base de connaissances avant de lui poser la question.
+
+Fonctionnement général :
+1. La question de l'utilisateur est convertie en vecteur (embedding).
+2. On recherche dans une base vectorielle les passages les plus proches sémantiquement.
+3. Ces passages sont injectés dans le prompt envoyé au LLM.
+4. Le LLM génère une réponse en s'appuyant uniquement sur ces passages.
+
+Avantages du RAG par rapport à un LLM seul :
+- Réduction des hallucinations : le modèle dispose d'une source de vérité.
+- Mise à jour facile : il suffit de mettre à jour la base documentaire, pas le modèle.
+- Traçabilité : chaque réponse peut citer ses sources.
+- Contrôle du périmètre : on peut limiter le modèle à un corpus précis.
+
+Limites connues :
+- Qualité de retrieval : si les bons passages ne sont pas retrouvés, la réponse sera mauvaise.
+- Longueur du contexte : trop de passages injectés peut saturer la fenêtre de contexte.
+- Chunking : la façon de découper les documents influence fortement la pertinence.
+
+Recherche vectorielle hybride :
+Certains systèmes combinent la recherche dense (par embeddings) avec la recherche sparse (BM25, TF-IDF) pour améliorer le recall. On parle de recherche hybride. Qdrant supporte ce mode nativement depuis la version 1.7.
+
+Seuil de similarité et refus :
+Un système RAG robuste doit savoir refuser de répondre quand aucun passage pertinent n'est trouvé. On définit un seuil (threshold) sur le score de similarité : si le meilleur score est inférieur à ce seuil, la réponse est une formule de refus, pas une invention.
+
+Exemple de seuil : threshold = 0.45. En dessous, la réponse sera "Je ne dispose pas de cette information dans le corpus." afin d'éviter les hallucinations.
+
+Incident hallucination AssistKB :
+En janvier 2026, une version préliminaire d'AssistKB-Neosoft a répondu à la question "Quel est le chiffre d'affaires 2025 de Banque Alpha ?" en inventant un chiffre à partir de données similaires trouvées dans le corpus. Cet incident a conduit à l'implémentation obligatoire du mécanisme de refus basé sur le seuil de similarité.

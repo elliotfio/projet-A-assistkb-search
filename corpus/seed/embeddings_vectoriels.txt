@@ -1,0 +1,33 @@
+Embeddings vectoriels et bases de données vectorielles
+
+Un embedding est une représentation numérique dense d'un texte (ou d'une image, d'un audio) sous forme de vecteur de dimension fixe. Deux textes sémantiquement proches auront des vecteurs proches dans l'espace vectoriel.
+
+Modèles d'embeddings courants :
+
+- all-MiniLM-L6-v2 : modèle compact (384 dimensions) de Sentence Transformers, bon rapport qualité/vitesse, idéal pour des corpus de taille modérée. Disponible gratuitement sur HuggingFace.
+- text-embedding-ada-002 (OpenAI) : 1536 dimensions, très performant mais payant.
+- E5, BGE : familles de modèles open source performants pour la recherche sémantique.
+
+Normalisation des vecteurs :
+Lorsque les vecteurs sont normalisés (norme L2 = 1), la similarité cosinus est équivalente au produit scalaire. La plupart des bases vectorielles optent pour la distance cosinus ou le produit scalaire normalisé (INNER_PRODUCT) pour maximiser les performances.
+
+Qdrant - base de données vectorielle :
+Qdrant est une base de données vectorielle open source, développée en Rust, exposant une API HTTP et gRPC. Elle supporte :
+- La recherche ANN (Approximate Nearest Neighbor) via HNSW
+- Le filtrage par métadonnées (payload filtering)
+- La recherche hybride dense + sparse
+- Les collections multi-vecteurs
+
+Paramètres clés d'une collection Qdrant :
+- size : dimension des vecteurs (384 pour all-MiniLM-L6-v2)
+- distance : COSINE, EUCLID ou DOT (produit scalaire)
+- on_disk_payload : stocker les métadonnées sur disque plutôt qu'en RAM
+
+Idempotence de l'indexation :
+Lors de la création d'une collection, il faut vérifier si elle existe déjà avant de la recréer. Qdrant lève une exception si on tente de créer une collection existante. Le pattern correct est de vérifier avec get_collection() et de gérer l'exception CollectionExistsError (ou de passer recreate_collection=False).
+
+Exemple de recherche Qdrant :
+La méthode search() prend en paramètre le vecteur query, le nombre de résultats (limit/top-k) et un score_threshold optionnel. Les résultats sont triés par score décroissant, le premier étant le plus pertinent.
+
+HNSW (Hierarchical Navigable Small World) :
+Algorithme de graphe utilisé par Qdrant pour la recherche ANN. Les paramètres m (connexions par nœud) et ef_construct (taille de la liste de candidats à la construction) influencent le trade-off précision/vitesse/mémoire.

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "neosoft-assistkb-001",
+    "titre": "AssistKB - Spécifications techniques v1.0",
+    "categorie": "documentation_interne",
+    "contenu": "AssistKB est l'assistant de base de connaissances de Neosoft. Il permet aux consultants d'interroger la documentation interne en langage naturel. Le système repose sur un pipeline RAG (Retrieval-Augmented Generation) utilisant Qdrant comme base vectorielle et un LLM externe pour la génération.",
+    "date": "2026-01-15"
+  },
+  {
+    "id": "neosoft-assistkb-002",
+    "titre": "Règles de refus et anti-hallucination",
+    "categorie": "politique_qualite",
+    "contenu": "Suite à l'incident de janvier 2026, tout résultat dont le meilleur score de similarité est inférieur à 0.45 doit déclencher un refus. La réponse de refus normalisée est : 'Je ne dispose pas de cette information dans le corpus.' Aucune information ne doit être inventée ou extrapolée hors du corpus indexé.",
+    "date": "2026-01-20"
+  },
+  {
+    "id": "neosoft-assistkb-003",
+    "titre": "Performances attendues du pipeline",
+    "categorie": "SLA",
+    "contenu": "Latence cible P50 inférieure à 800ms, P95 inférieure à 2000ms pour une requête POST /ask. Taux de refus cible : entre 10% et 30% selon le corpus (trop bas = hallucination possible, trop haut = corpus insuffisant). Score de similarité moyen attendu sur les questions IN-corpus : supérieur à 0.60.",
+    "date": "2026-02-01"
+  }
+]
