@@ -1,0 +1,45 @@
+RGPD et protection des données personnelles : obligations et bonnes pratiques
+
+Le Règlement Général sur la Protection des Données (RGPD), entré en vigueur le 25 mai 2018, impose aux entreprises et organisations traitant des données personnelles de citoyens européens de respecter un ensemble de principes et obligations.
+
+Principes fondamentaux du RGPD :
+
+1. Licéité, loyauté et transparence
+Le traitement des données doit reposer sur une base légale : consentement, contrat, obligation légale, intérêt vital, mission d'intérêt public ou intérêt légitime. L'utilisateur doit être informé de manière claire et transparente.
+
+2. Limitation des finalités
+Les données collectées ne peuvent être utilisées que pour les finalités déclarées lors de la collecte. Toute réutilisation à d'autres fins doit faire l'objet d'une nouvelle base légale.
+
+3. Minimisation des données
+Seules les données strictement nécessaires à la finalité doivent être collectées. La surreprésentation de données est interdite.
+
+4. Exactitude
+Les données doivent être maintenues exactes et à jour. Les données inexactes doivent être effacées ou rectifiées sans délai.
+
+5. Limitation de la conservation
+Les données ne peuvent être conservées que le temps nécessaire à leur finalité. Des durées de conservation doivent être définies et respectées.
+
+6. Intégrité et confidentialité
+Des mesures de sécurité techniques et organisationnelles appropriées doivent être mises en place pour protéger les données contre les accès non autorisés, la perte ou la destruction.
+
+Mesures de sécurité recommandées pour les données personnelles :
+- Chiffrement des données au repos et en transit (TLS, AES-256)
+- Contrôle d'accès basé sur les rôles (RBAC)
+- Journalisation des accès et des traitements
+- Pseudonymisation ou anonymisation lorsque possible
+- Tests de pénétration réguliers
+- Plan de réponse aux incidents de sécurité (data breach)
+
+Droits des personnes concernées :
+- Droit d'accès : obtenir une copie de ses données
+- Droit de rectification : corriger des données inexactes
+- Droit à l'effacement ("droit à l'oubli")
+- Droit à la portabilité : récupérer ses données dans un format réutilisable
+- Droit d'opposition : refuser certains traitements
+- Droit à la limitation du traitement
+
+Sanctions :
+La CNIL peut prononcer des amendes allant jusqu'à 20 millions d'euros ou 4 % du chiffre d'affaires annuel mondial, selon le montant le plus élevé. Plusieurs grandes entreprises ont déjà été sanctionnées pour non-conformité RGPD.
+
+Délégué à la Protection des Données (DPO) :
+La désignation d'un DPO est obligatoire pour les organismes publics, les entreprises dont l'activité principale requiert un suivi régulier et à grande échelle des personnes, ou le traitement à grande échelle de données sensibles.
